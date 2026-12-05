@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>轻简pdf转换器</string>
+	<key>CFBundleExecutable</key>
+	<string>LightPDF</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.lightpdf.mac</string>
+	<key>CFBundleName</key>
+	<string>轻简pdf转换器</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.2</string>
+	<key>CFBundleVersion</key>
+	<string>3</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>通过 Pages 将您选择的 Word 文档导出为 PDF。</string>
+</dict>
+</plist>

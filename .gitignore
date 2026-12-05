@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.build/
+.DS_Store
+*.caj
+*.pdf
+*.epub
+*.doc
+*.docx
+*.bin
+*.wasm
+.env*
+__pycache__/
