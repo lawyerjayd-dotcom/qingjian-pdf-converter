@@ -1,5 +1,7 @@
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {realpathSync} from 'node:fs';
 import {unzipSync} from 'fflate';
 import {XMLParser} from 'fast-xml-parser';
 export function safePath(root,name){
@@ -21,4 +23,4 @@ export async function unpack(source,destination){
  if(!chapters.length)throw new Error('EPUB 没有章节');
  await writeFile(path.join(destination,'chapters.txt'),chapters.join('\n'));
 }
-if(process.argv[1]===new URL(import.meta.url).pathname){try{await unpack(process.argv[2],process.argv[3]);}catch(e){console.error(e.message);process.exitCode=1;}}
+if(process.argv[1] && realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url))){try{await unpack(process.argv[2],process.argv[3]);}catch(e){console.error(e.message);process.exitCode=1;}}
