@@ -12,6 +12,8 @@
 
 ## 获取软件
 
+正式版本安装包保存在 [Releases 发布页](https://github.com/lawyerjayd-dotcom/qingjian-pdf-converter/releases)。Apple 芯片选择 arm64，Intel 芯片选择 x86_64。
+
 GitHub Actions 的 **Build macOS** 工作流会分别构建两种芯片的 ZIP 安装包。工作流成功后，在对应运行的 Artifacts 区域下载所需版本，解压后打开应用。也可以按下面步骤在本机构建。
 
 这些构建使用临时签名，尚无 Apple Developer ID 签名与公证；系统可能要求通过“隐私与安全性”确认打开。请只运行来自可信源码及构建的版本，不关闭系统整体安全保护。
@@ -51,3 +53,9 @@ python3 scripts/build.py --arch x86_64 --test-engine
 `npm test` 检查 EPUB 章节顺序、中文保留及路径越界；`--test-engine` 运行受补丁影响的上游字形回归测试。真实文档兼容性必须另用用户授权的本地样本验证，不能把单一成功样本推断为全格式兼容。此前 C8 六页文档已验证完整页数、逐页非空白字符计数及页面显示；该私人样本不随源码分发。
 
 当前 EPUB 使用章节长页面切片，复杂跨页图片或表格可能需要改进。字体下载需要网络；CAJ 资源的分发条款没有被本项目的许可证替代。应用不提供 OCR、DRM 解密或 Windows/Linux 桌面安装包。
+
+## 发布新版
+
+在测试通过后创建并推送 `v` 开头的版本标签（例如 `v1.3.0`），两种架构都构建成功后会自动创建 GitHub Release 并附上安装包。普通代码更新只执行构建，不发布正式版。源码版本和安装包可通过标签对应。
+
+开发时可用 `python3 scripts/build.py --arch arm64 --use-local-node` 暂时复用本机同架构 Node；这种本地开发构建的 Node 版本可能不同于正式 CI。正式发布固定下载并校验 Node.js 22.21.1。
