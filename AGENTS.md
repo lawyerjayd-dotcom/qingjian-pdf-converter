@@ -17,7 +17,7 @@
 ## Required checks
 1. `npm ci --ignore-scripts --no-audit --no-fund && npm test`.
 2. `python3 scripts/build.py --arch arm64 --test-engine` on a Mac with the documented toolchain.
-3. For Swift or pagination changes, run an authorized synthetic Word/EPUB sample through the actual bundle and check output pages/text. Never overwrite existing results.
+3. For Swift or pagination changes, run an authorized synthetic Word/EPUB sample through the actual bundle and check output pages/text. Never overwrite existing results. Set `LIGHTPDF_OUTPUT_DIR` to a temporary directory for smoke tests.
 4. For decoding changes, do not bypass unknown records or drop glyphs/pages. Retain rejection boundaries and meaningful regression tests. Validate authorized real samples separately; distinguish skipped tests from passes.
 5. Never change the fixed engine revision without reviewing its license, font notices and API compatibility. Keep upstream copyright notices.
 6. Never commit `node_modules`, fonts, WASM binaries, user files, secret tokens, local conversation logs, or absolute personal paths.

@@ -28,7 +28,7 @@ class App:NSObject,NSApplicationDelegate,WKNavigationDelegate {
  window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
  if CommandLine.arguments.count>1 {Task {await convert(CommandLine.arguments.dropFirst().map{URL(fileURLWithPath:$0)});print(log.string);NSApp.terminate(nil)}}
  }
- var output:URL {fm.homeDirectoryForCurrentUser.appendingPathComponent("Desktop/PDF转换结果")}
+ var output:URL {if let test=ProcessInfo.processInfo.environment["LIGHTPDF_OUTPUT_DIR"] {return URL(fileURLWithPath:test)};return fm.homeDirectoryForCurrentUser.appendingPathComponent("Desktop/PDF转换结果")}
  func say(_ s:String){log.string += s+"\n";log.scrollToEndOfDocument(nil)}
  @objc func show(){try? fm.createDirectory(at:output,withIntermediateDirectories:true);NSWorkspace.shared.open(output)}
  @objc func choose(){let p=NSOpenPanel();p.allowsMultipleSelection=true;p.canChooseDirectories=false;p.allowedContentTypes=["doc","docx","epub","caj"].compactMap{UTType(filenameExtension:$0)};if p.runModal() == .OK {Task {await convert(p.urls)}}}
