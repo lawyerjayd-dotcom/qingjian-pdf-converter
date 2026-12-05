@@ -14,6 +14,9 @@
 - `scripts/build.py`: reproducible macOS arm64/x86_64 bundle builder, bundled Node runtime.
 - `.github/workflows/build.yml`: Node tests, native C8 tests, architecture-specific app artifacts.
 
+## Known blockers
+Read `KNOWN_ISSUES.md` before promising Word conversion. The local Pages automation smoke test did not pass; unverified startup patches were reverted.
+
 ## Required checks
 1. `npm ci --ignore-scripts --no-audit --no-fund && npm test`.
 2. `python3 scripts/build.py --arch arm64 --test-engine` on a Mac with the documented toolchain.
