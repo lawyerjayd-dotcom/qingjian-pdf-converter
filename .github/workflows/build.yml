@@ -1,0 +1,30 @@
+name: Build macOS
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    strategy:
+      matrix:
+        arch: [arm64, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.21.1'
+          cache: npm
+      - name: Install Rust toolchain
+        run: rustup toolchain install 1.98.1 --profile minimal --target wasm32-unknown-unknown
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Build portable app and test C8 patch
+        run: python3 scripts/build.py --arch ${{ matrix.arch }} --test-engine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LightPDF-macOS-${{ matrix.arch }}
+          path: dist/${{ matrix.arch }}/*.zip
+          retention-days: 14
